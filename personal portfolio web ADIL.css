@@ -1,0 +1,267 @@
+/* --- Global Styles & Variables --- */
+:root {
+    --primary-color: #00ADB5; /* Teal for accents */
+    --secondary-color: #393E46; /* Dark gray for background elements */
+    --background-color: #222831; /* Almost black background */
+    --text-color: #EEEEEE; /* Light text */
+    --font-family: 'Consolas', 'Fira Code', monospace; /* Tech/Code-friendly font */
+    --max-width: 1200px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    scroll-behavior: smooth;
+}
+
+/* --- Utility Classes --- */
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+section {
+    padding: 80px 0;
+    text-align: center;
+}
+
+h1, h2, h3, h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.5em;
+    font-weight: 600;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: #4ee0e8; /* Lighter teal on hover */
+}
+
+/* --- Navigation Bar --- */
+header {
+    background-color: var(--secondary-color);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+nav h1 {
+    font-size: 1.6em;
+    margin: 0;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 25px;
+}
+
+nav ul a {
+    color: var(--text-color);
+    font-weight: 500;
+    padding: 5px 10px;
+    border-bottom: 2px solid transparent;
+    transition: border-bottom 0.3s;
+}
+
+nav ul a:hover {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+/* --- Home/Hero Section --- */
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--background-color) 0%, #1a1e24 100%);
+    border-bottom: 3px solid var(--primary-color);
+}
+
+.hero-content {
+    max-width: 900px;
+}
+
+.hero h1 {
+    font-size: 3.5em;
+    margin-bottom: 0.1em;
+    color: var(--text-color);
+}
+
+.hero h1 span {
+    color: var(--primary-color);
+}
+
+.tagline {
+    font-size: 1.5em;
+    color: var(--primary-color);
+    margin-bottom: 2em;
+}
+
+.photo-container {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 30px auto;
+    border: 5px solid var(--primary-color);
+    box-shadow: 0 0 15px rgba(0, 173, 181, 0.8); /* Glow effect */
+}
+
+.photo-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.skills-summary {
+    background-color: var(--secondary-color);
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 40px;
+}
+
+.skills-summary p {
+    font-size: 1.1em;
+}
+
+/* Button Styling */
+.btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--background-color);
+    padding: 12px 30px;
+    border-radius: 5px;
+    margin-top: 25px;
+    transition: background-color 0.3s, transform 0.2s;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn:hover {
+    background-color: #4ee0e8;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 173, 181, 0.5);
+    text-decoration: none;
+}
+
+/* --- About Me Section --- */
+.about-me {
+    background-color: #2D333B; /* Slightly lighter dark background */
+    border-top: 1px solid var(--secondary-color);
+}
+
+.about-me h2 {
+    font-size: 2.5em;
+    margin-bottom: 50px;
+}
+
+.about-content {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    text-align: left;
+}
+
+.background, .education, .experience {
+    padding: 25px;
+    background-color: var(--secondary-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.education ul, .experience ul {
+    list-style: none;
+    padding: 0;
+}
+
+.education li, .job-entry {
+    margin-bottom: 20px;
+    border-left: 3px solid var(--primary-color);
+    padding-left: 15px;
+}
+
+.job-entry h4 {
+    color: var(--text-color);
+}
+
+.job-entry p {
+    color: #a3a8b0;
+    font-size: 0.9em;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9em;
+    border-top: 3px solid var(--primary-color);
+}
+
+
+/* --- Responsiveness (Crucial for the Task) --- */
+@media (min-width: 768px) {
+    .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "background background"
+            "education experience";
+    }
+    .background { grid-area: background; }
+    .education { grid-area: education; }
+    .experience { grid-area: experience; }
+}
+
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        padding: 10px 20px;
+    }
+    nav ul {
+        margin-top: 10px;
+    }
+    nav ul li {
+        margin: 0 10px;
+    }
+
+    .hero h1 {
+        font-size: 2.5em;
+    }
+
+    .tagline {
+        font-size: 1.2em;
+    }
+
+    section {
+        padding: 60px 0;
+    }
+}
